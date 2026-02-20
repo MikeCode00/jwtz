@@ -3,16 +3,19 @@ jwtz is a lightweight and easy-to-use JSON Web Token (JWT) library for Zig.
 Install
 
 To add jwtz to your Zig project, run:
-
+```
 zig fetch --save git+https://github.com/MikeCode00/jwtz
+```
 Configure build.zig
 
 In your build.zig file, add the dependency inside the build function:
-
+```
 const jwtz = b.dependency("jwtz", .{});
 exe.root_module.addImport("jwtz", jwtz.module("jwtz"));
+```
 Example Usage (main.zig)
 
+```
 const std = @import("std");
 
 const jwtz = @import("jwtz");
@@ -32,3 +35,4 @@ pub fn main() !void {
     const c = try jwtz.verify(allocator, token, secret);
     std.debug.print("sub : {s}\n", .{c.sub});
 }
+```
